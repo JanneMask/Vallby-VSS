@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vallby VVS i Enköping AB – Professionell VVS & Klimatservice</title>
+  <meta name="description" content="Vallby VVS i Enköping AB erbjuder professionell installation av luftkonditionering, värmepumpar och VVS-arbeten i Enköping. Ring 070-660 61 39 för kostnadsfri offert." />
+  <meta name="keywords" content="VVS Enköping, luftkonditionering Enköping, värmepump Enköping, VVS-installatör, klimatservice" />
+  <meta name="author" content="Vallby VVS i Enköping AB" />
+  <meta property="og:title" content="Vallby VVS i Enköping AB – Professionell VVS & Klimatservice" />
+  <meta property="og:description" content="Vi levererar kvalitet, trygghet och energieffektiva lösningar i Enköping. Betyg 4,7/5." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sv_SE" />
+  <link rel="canonical" href="https://vallbyvvs.se/" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { poppins: ['Poppins', 'sans-serif'] },
+          colors: {
+            brand: {
+              blue:    '#0EA5E9',
+              blueDark:'#0284C7',
+              dark:    '#0F172A',
+              darker:  '#080E1A',
+              card:    '#1E293B',
+              border:  '#334155',
+              text:    '#CBD5E1',
+            }
+          },
+          animation: {
+            'fade-up':    'fadeUp 0.7s ease forwards',
+            'fade-in':    'fadeIn 0.6s ease forwards',
+            'pulse-slow': 'pulse 3s infinite',
+          },
+          keyframes: {
+            fadeUp:  { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            fadeIn:  { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Schema Markup – Local Business -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Vallby VVS i Enköping AB",
+    "description": "Professionell VVS & Klimatservice i Enköping – installation av luftkonditionering, värmepumpar och VVS-arbeten.",
+    "telephone": "+46706606139",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kvartsgatan 1B",
+      "postalCode": "749 40",
+      "addressLocality": "Enköping",
+      "addressCountry": "SE"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 59.6355,
+      "longitude": 17.0769
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "3"
+    },
+    "url": "https://vallbyvvs.se"
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #080E1A;
+      color: #CBD5E1;
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #0EA5E9; border-radius: 3px; }
+
+    /* ── Glassmorphism ── */
+    .glass {
+      background: rgba(30, 41, 59, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(14, 165, 233, 0.15);
+      border-radius: 16px;
+    }
+    .glass-light {
+      background: rgba(14, 165, 233, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      border-radius: 12px;
+    }
+
+    /* ── Hero gradient overlay ── */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(8,14,26,0.92) 0%, rgba(8,14,26,0.75) 50%, rgba(2,132,199,0.25) 100%);
+    }
+
+    /* ── Glow button ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #fff;
+      font-weight: 600;
+      padding: 14px 30px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(14,165,233,0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(14,165,233,0.6);
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #0EA5E9;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 50px;
+      border: 2px solid #0EA5E9;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: rgba(14,165,233,0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(14,165,233,0.3);
+    }
+
+    /* ── Sticky header ── */
+    #main-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+    #main-header.scrolled {
+      background: rgba(8,14,26,0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.5);
+    }
+
+    /* ── Section reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Service cards ── */
+    .service-card {
+      transition: all 0.35s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(14,165,233,0.5) !important;
+      box-shadow: 0 20px 50px rgba(14,165,233,0.15);
+    }
+    .service-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(2,132,199,0.1));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(14,165,233,0.25);
+    }
+
+    /* ── Review card ── */
+    .review-card {
+      transition: all 0.3s ease;
+    }
+    .review-card:hover {
+      transform: scale(1.02);
+      border-color: rgba(14,165,233,0.4) !important;
+    }
+
+    /* ── Gradient text ── */
+    .gradient-text {
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9, #7DD3FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Section divider ── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(14,165,233,0.4), transparent);
+      margin: 0;
+    }
+
+    /* ── Floating phone bar (mobile) ── */
+    .phone-bar {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .phone-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 999;
+        background: linear-gradient(135deg, #0EA5E9, #0284C7);
+        padding: 14px 20px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 -4px 20px rgba(14,165,233,0.4);
+      }
+    }
+
+    /* ── Form inputs ── */
+    .form-input {
+      background: rgba(30,41,59,0.6);
+      border: 1px solid rgba(51,65,85,0.8);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: #e2e8f0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      width: 100%;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+    }
+    .form-input::placeholder { color: #64748b; }
+
+    /* ── Stars ── */
+    .stars { color: #FBBF24; letter-spacing: 2px; }
+
+    /* ── Background grid pattern ── */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* ── Pulse dot ── */
+    .pulse-dot {
+      width: 10px; height: 10px;
+      background: #22C55E;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      50%       { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+    }
+
+    /* ── Carousel ── */
+    .carousel-track { transition: transform 0.5s ease; }
+
+    /* ── Nav links ── */
+    .nav-link {
+      color: #94A3B8;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: #0EA5E9;
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-link:hover { color: #0EA5E9; }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      display: none;
+      background: rgba(8,14,26,0.98);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(14,165,233,0.15);
+    }
+    #mobile-menu.open { display: block; }
+
+    /* ── Stat counter ── */
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body class="font-poppins">
+
+  <!-- ═══════════════════════════════════════════════
+       STICKY HEADER
+  ═══════════════════════════════════════════════ -->
+  <header id="main-header" class="py-4 px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">
+          🔧
+        </div>
+        <div>
+          <div class="text-white font-bold text-lg leading-none">Vallby VVS</div>
+          <div class="text-xs" style="color:#0EA5E9;">i Enköping AB</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#tjanster" class="nav-link">Tjänster</a>
+        <a href="#om-oss" class="nav-link">Om oss</a>
+        <a href="#recensioner" class="nav-link">Recensioner</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+46706606139" class="btn-primary" style="padding:10px 22px;font-size:14px;">
+          📞 Ring nu
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden text-white p-2" aria-label="Meny">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden mt-2 rounded-xl mx-4 p-4">
+      <nav class="flex flex-col gap-4">
+        <a href="#tjanster" class="nav-link text-base" onclick="closeMobileMenu()">Tjänster</a>
+        <a href="#om-oss" class="nav-link text-base" onclick="closeMobileMenu()">Om oss</a>
+        <a href="#recensioner" class="nav-link text-base" onclick="closeMobileMenu()">Recensioner</a>
+        <a href="#kontakt" class="nav-link text-base" onclick="closeMobileMenu()">Kontakt</a>
+        <a href="tel:+46706606139" class="btn-primary text-center justify-center mt-2">📞 Ring 070-660 61 39</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0 bg-grid" style="background-color:#080E1A;"></div>
+
+    <!-- Animated gradient orbs -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl animate-pulse-slow"
+         style="background:radial-gradient(circle, #0EA5E9, transparent);"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full opacity-15 blur-3xl animate-pulse-slow"
+         style="background:radial-gradient(circle, #0284C7, transparent); animation-delay:1.5s;"></div>
+    <div class="absolute top-1/2 right-1/3 w-64 h-64 rounded-full opacity-10 blur-3xl"
+         style="background:radial-gradient(circle, #38BDF8, transparent);"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 text-center">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 glass-light px-4 py-2 mb-8 text-sm font-medium" style="color:#38BDF8;">
+        <span class="pulse-dot"></span>
+        Tillgängliga i Enköping & omnejd
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
+        Professionell VVS &<br/>
+        <span class="gradient-text">Klimatservice</span><br/>
+        <span class="text-3xl md:text-5xl lg:text-6xl font-bold" style="color:#94A3B8;">i Enköping</span>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" style="color:#94A3B8;">
+        Vi levererar <strong class="text-white">kvalitet, trygghet</strong> och energieffektiva lösningar –
+        från luftkonditionering och värmepumpar till kompletta VVS-installationer.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <a href="tel:+46706606139" class="btn-primary text-lg" style="padding:16px 36px;">
+          📞 Ring 070-660 61 39
+        </a>
+        <a href="#kontakt" class="btn-outline text-lg" style="padding:16px 36px;">
+          📋 Boka kostnadsfri offert
+        </a>
+      </div>
+
+      <!-- Rating -->
+      <div class="inline-flex items-center gap-3 glass px-6 py-4">
+        <div class="stars text-2xl">★★★★★</div>
+        <div>
+          <div class="text-white font-bold text-xl">4,7 / 5</div>
+          <div class="text-xs" style="color:#64748b;">Baserat på kundrecensioner</div>
+        </div>
+        <div class="w-px h-10" style="background:rgba(14,165,233,0.3);"></div>
+        <div>
+          <div class="text-white font-bold">Certifierade</div>
+          <div class="text-xs" style="color:#64748b;">Installatörer</div>
+        </div>
+        <div class="w-px h-10" style="background:rgba(14,165,233,0.3);"></div>
+        <div>
+          <div class="text-white font-bold">Lokal</div>
+          <div class="text-xs" style="color:#64748b;">Närvaro</div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="mt-16 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-xs" style="color:#64748b;">Scrolla ned</span>
+        <div class="w-6 h-10 rounded-full border-2 flex items-start justify-center pt-2" style="border-color:#334155;">
+          <div class="w-1.5 h-3 rounded-full" style="background:#0EA5E9; animation: scrollDot 2s infinite;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes scrollDot {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50%       { transform: translateY(8px); opacity: 0.3; }
+    }
+  </style>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       STATS BAR
+  ═══════════════════════════════════════════════ -->
+  <section class="py-12 px-6" style="background:rgba(14,165,233,0.05);">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+      <div class="stat-item">
+        <div class="text-3xl font-black gradient-text">10+</div>
+        <div class="text-sm mt-1" style="color:#64748b;">Års erfarenhet</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl font-black gradient-text">500+</div>
+        <div class="text-sm mt-1" style="color:#64748b;">Nöjda kunder</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl font-black gradient-text">4,7★</div>
+        <div class="text-sm mt-1" style="color:#64748b;">Genomsnittsbetyg</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl font-black gradient-text">24h</div>
+        <div class="text-sm mt-1" style="color:#64748b;">Svarstid</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       TJÄNSTER
+  ═══════════════════════════════════════════════ -->
+  <section id="tjanster" class="py-24 px-6 bg-grid" style="background-color:#0A1120;">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="inline-block glass-light px-4 py-1.5 text-sm font-medium mb-4" style="color:#0EA5E9;">
+          Våra tjänster
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">
+          Allt inom <span class="gradient-text">VVS & Klimat</span>
+        </h2>
+        <p class="text-lg max-w-xl mx-auto" style="color:#64748b;">
+          Vi erbjuder ett komplett utbud av VVS-tjänster med fokus på kvalitet och hållbarhet.
+        </p>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="glass service-card p-8 reveal" style="transition-delay:0.1s;">
+          <div class="service-icon">❄️</div>
+          <h3 class="text-xl font-bold text-white mb-3">Installation av luftkonditionering</h3>
+          <p style="color:#64748b; line-height:1.7;">
+            Professionell installation av moderna luftkonditioneringssystem för hem och företag. Vi väljer rätt lösning för ditt utrymme och klimatbehov.
+          </p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-medium" style="color:#0EA5E9;">
+            <span>Läs mer</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass service-card p-8 reveal" style="transition-delay:0.2s;">
+          <div class="service-icon">🔧</div>
+          <h3 class="text-xl font-bold text-white mb-3">Service & underhåll</h3>
+          <p style="color:#64748b; line-height:1.7;">
+            Regelbunden service förlänger livslängden på dina installationer och säkerställer optimal prestanda och energieffektivitet året runt.
+          </p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-medium" style="color:#0EA5E9;">
+            <span>Läs mer</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass service-card p-8 reveal" style="transition-delay:0.3s;">
+          <div class="service-icon">🌡️</div>
+          <h3 class="text-xl font-bold text-white mb-3">Värmepumpar</h3>
+          <p style="color:#64748b; line-height:1.7;">
+            Energieffektiva värmepumpar som sänker dina uppvärmningskostnader. Vi installerar luft-luft, luft-vatten och bergvärmepumpar.
+          </p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-medium" style="color:#0EA5E9;">
+            <span>Läs mer</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass service-card p-8 reveal" style="transition-delay:0.4s;">
+          <div class="service-icon">🚿</div>
+          <h3 class="text-xl font-bold text-white mb-3">VVS-arbeten</h3>
+          <p style="color:#64748b; line-height:1.7;">
+            Komplett VVS-service – från badrumsrenovering och rörinstallationer till nybyggnation. Certifierade installatörer med lång erfarenhet.
+          </p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-medium" style="color:#0EA5E9;">
+            <span>Läs mer</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="glass service-card p-8 reveal" style="transition-delay:0.5s;">
+          <div class="service-icon">🔍</div>
+          <h3 class="text-xl font-bold text-white mb-3">Felsökning & reparation</h3>
+          <p style="color:#64748b; line-height:1.7;">
+            Snabb och effektiv felsökning av VVS- och klimatsystem. Vi hittar problemet och åtgärdar det med minimal störning för dig.
+          </p>
+          <div class="mt-6 flex items-center gap-2 text-sm font-medium" style="color:#0EA5E9;">
+            <span>Läs mer</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <!-- Card 6 – CTA -->
+        <div class="service-card p-8 reveal flex flex-col justify-between rounded-2xl" style="background:linear-gradient(135deg,#0EA5E9,#0284C7); transition-delay:0.6s;">
+          <div>
+            <div class="text-4xl mb-4">💬</div>
+            <h3 class="text-xl font-bold text-white mb-3">Behöver du hjälp?</h3>
+            <p class="text-blue-100 leading-relaxed">
+              Kontakta oss idag för en kostnadsfri rådgivning och offert. Vi svarar snabbt!
+            </p>
+          </div>
+          <div class="mt-8 flex flex-col gap-3">
+            <a href="tel:+46706606139" class="text-center py-3 px-6 rounded-full font-bold text-blue-900 transition-all hover:scale-105"
+               style="background:#fff;">
+              📞 Ring nu
+            </a>
+            <a href="#kontakt" class="text-center py-3 px-6 rounded-full font-bold text-white border-2 border-white transition-all hover:bg-white hover:text-blue-900">
+              Boka offert
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       OM OSS
+  ═══════════════════════════════════════════════ -->
+  <section id="om-oss" class="py-24 px-6" style="background:#080E1A;">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left: Text -->
+        <div class="reveal">
+          <div class="inline-block glass-light px-4 py-1.5 text-sm font-medium mb-6" style="color:#0EA5E9;">
+            Om oss
+          </div>
+          <h2 class="text-3xl md:text-5xl font-black text-white mb-6 leading-tight">
+            Ditt lokala val för<br/>
+            <span class="gradient-text">VVS i Enköping</span>
+          </h2>
+          <p class="text-lg mb-6 leading-relaxed" style="color:#94A3B8;">
+            Vallby VVS i Enköping AB är ett lokalt VVS-företag med djupa rötter i Enköping och omnejd.
+            Vi är stolta över att erbjuda personlig service, hög kompetens och lösningar som håller länge.
+          </p>
+          <p class="mb-8 leading-relaxed" style="color:#64748b;">
+            Som ett lokalt företag känner vi vår marknad väl och kan erbjuda snabb respons och flexibla lösningar.
+            Vår prioritet är alltid kundnöjdhet – vi är inte nöjda förrän du är det.
+          </p>
+
+          <!-- Features -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0"
+                   style="background:rgba(14,165,233,0.15); color:#0EA5E9;">✓</div>
+              <span class="text-sm text-white font-medium">Certifierade installatörer</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0"
+                   style="background:rgba(14,165,233,0.15); color:#0EA5E9;">✓</div>
+              <span class="text-sm text-white font-medium">Lokal närvaro i Enköping</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0"
+                   style="background:rgba(14,165,233,0.15); color:#0EA5E9;">✓</div>
+              <span class="text-sm text-white font-medium">Snabb service & respons</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0"
+                   style="background:rgba(14,165,233,0.15); color:#0EA5E9;">✓</div>
+              <span class="text-sm text-white font-medium">Garanti på utfört arbete</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0"
+                   style="background:rgba(14,165,233,0.15); color:#0EA5E9;">✓</div>
+              <span class="text-sm text-white font-medium">Energieffektiva lösningar</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0"
+                   style="background:rgba(14,165,233,0.15); color:#0EA5E9;">✓</div>
+              <span class="text-sm text-white font-medium">Transparent prissättning</span>
+            </div>
+          </div>
+
+          <a href="#kontakt" class="btn-primary">
+            Kontakta oss idag →
+          </a>
+        </div>
+
+        <!-- Right: Cards -->
+        <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-5" style="transition-delay:0.2s;">
+          <div class="glass p-6 col-span-2">
+            <div class="flex items-start gap-4">
+              <div class="text-4xl">🏆</div>
+              <div>
+                <h4 class="text-white font-bold text-lg mb-2">Kvalitet som håller</h4>
+                <p style="color:#64748b; font-size:14px; line-height:1.7;">
+                  Vi använder enbart produkter och material från ledande tillverkare. Varje installation utförs med precision och omsorg för att säkerställa lång livslängd och optimal funktion.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="glass p-6">
+            <div class="text-3xl mb-3">📍</div>
+            <h4 class="text-white font-bold mb-2">Enköping</h4>
+            <p style="color:#64748b; font-size:13px;">Kvartsgatan 1B, 749 40 Enköping</p>
+          </div>
+          <div class="glass p-6">
+            <div class="text-3xl mb-3">⭐</div>
+            <h4 class="text-white font-bold mb-2">4,7 / 5</h4>
+            <p style="color:#64748b; font-size:13px;">Genomsnittsbetyg från nöjda kunder</p>
+          </div>
+          <div class="glass p-6 col-span-2" style="background:linear-gradient(135deg,rgba(14,165,233,0.1),rgba(2,132,199,0.05));">
+            <div class="flex items-center gap-4">
+              <div class="text-4xl">📞</div>
+              <div>
+                <p style="color:#64748b; font-size:13px;">Ring oss direkt</p>
+                <a href="tel:+46706606139" class="text-2xl font-black text-white hover:text-blue-400 transition-colors">
+                  070-660 61 39
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       RECENSIONER
+  ═══════════════════════════════════════════════ -->
+  <section id="recensioner" class="py-24 px-6 bg-grid" style="background-color:#0A1120;">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-block glass-light px-4 py-1.5 text-sm font-medium mb-4" style="color:#0EA5E9;">
+          Kundrecensioner
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">
+          Vad våra kunder <span class="gradient-text">säger</span>
+        </h2>
+        <div class="flex items-center justify-center gap-3 mt-4">
+          <div class="stars text-3xl">★★★★★</div>
+          <span class="text-2xl font-black text-white">4,7</span>
+          <span style="color:#64748b;">/ 5 baserat på recensioner</span>
+        </div>
+      </div>
+
+      <!-- Carousel -->
+      <div class="relative overflow-hidden reveal">
+        <div id="carousel-track" class="flex gap-6 carousel-track">
+
+          <!-- Review 1 -->
+          <div class="glass review-card p-8 flex-shrink-0 w-full md:w-1/2 lg:w-1/3">
+            <div class="stars text-xl mb-4">★★★★★</div>
+            <p class="mb-6 leading-relaxed italic" style="color:#94A3B8;">
+              "Fantastisk service! De installerade vår luftkonditionering snabbt och professionellt. Väldigt nöjd med resultatet och priset var rimligt. Rekommenderar varmt!"
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white"
+                   style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">A</div>
+              <div>
+                <div class="text-white font-semibold">Anna L.</div>
+                <div class="text-xs" style="color:#64748b;">Enköping</div>
+              </div>
+              <div class="ml-auto text-xs px-3 py-1 rounded-full" style="background:rgba(34,197,94,0.15); color:#22C55E;">
+                Verifierad
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="glass review-card p-8 flex-shrink-0 w-full md:w-1/2 lg:w-1/3">
+            <div class="stars text-xl mb-4">★★★★★</div>
+            <p class="mb-6 leading-relaxed italic" style="color:#94A3B8;">
+              "Professionellt och pålitligt företag. De löste ett komplicerat VVS-problem som andra inte kunde. Snabb respons och tydlig kommunikation under hela projektet."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white"
+                   style="background:linear-gradient(135deg,#7C3AED,#4F46E5);">M</div>
+              <div>
+                <div class="text-white font-semibold">Marcus K.</div>
+                <div class="text-xs" style="color:#64748b;">Enköping</div>
+              </div>
+              <div class="ml-auto text-xs px-3 py-1 rounded-full" style="background:rgba(34,197,94,0.15); color:#22C55E;">
+                Verifierad
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="glass review-card p-8 flex-shrink-0 w-full md:w-1/2 lg:w-1/3">
+            <div class="stars text-xl mb-4">★★★★☆</div>
+            <p class="mb-6 leading-relaxed italic" style="color:#94A3B8;">
+              "Mycket bra arbete med vår värmepump. Kunnig personal som förklarade allt tydligt. Installationen gick smidigt och vi märker redan skillnad på energiförbrukningen."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white"
+                   style="background:linear-gradient(135deg,#F59E0B,#D97706);">S</div>
+              <div>
+                <div class="text-white font-semibold">Sofia B.</div>
+                <div class="text-xs" style="color:#64748b;">Enköping</div>
+              </div>
+              <div class="ml-auto text-xs px-3 py-1 rounded-full" style="background:rgba(34,197,94,0.15); color:#22C55E;">
+                Verifierad
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel controls -->
+        <div class="flex justify-center gap-3 mt-8">
+          <button id="prev-btn" onclick="prevSlide()" class="w-10 h-10 rounded-full flex items-center justify-center transition-all"
+                  style="background:rgba(14,165,233,0.15); color:#0EA5E9; border:1px solid rgba(14,165,233,0.3);"
+                  onmouseover="this.style.background='rgba(14,165,233,0.3)'" onmouseout="this.style.background='rgba(14,165,233,0.15)'">
+            ←
+          </button>
+          <div class="flex gap-2 items-center">
+            <div class="carousel-dot w-2 h-2 rounded-full transition-all" style="background:#0EA5E9;"></div>
+            <div class="carousel-dot w-2 h-2 rounded-full transition-all" style="background:#334155;"></div>
+            <div class="carousel-dot w-2 h-2 rounded-full transition-all" style="background:#334155;"></div>
+          </div>
+          <button id="next-btn" onclick="nextSlide()" class="w-10 h-10 rounded-full flex items-center justify-center transition-all"
+                  style="background:rgba(14,165,233,0.15); color:#0EA5E9; border:1px solid rgba(14,165,233,0.3);"
+                  onmouseover="this.style.background='rgba(14,165,233,0.3)'" onmouseout="this.style.background='rgba(14,165,233,0.15)'">
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       KONTAKT
+  ═══════════════════════════════════════════════ -->
+  <section id="kontakt" class="py-24 px-6" style="background:#080E1A;">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-block glass-light px-4 py-1.5 text-sm font-medium mb-4" style="color:#0EA5E9;">
+          Kontakta oss
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">
+          Redo att komma igång?
+        </h2>
+        <p class="text-lg max-w-xl mx-auto" style="color:#64748b;">
+          Fyll i formuläret nedan eller ring oss direkt. Vi återkommer inom 24 timmar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+        <!-- Contact Form -->
+        <div class="glass p-8 reveal">
+          <h3 class="text-xl font-bold text-white mb-6">Skicka ett meddelande</h3>
+          <form id="contact-form" onsubmit="handleSubmit(event)" class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium mb-2" style="color:#94A3B8;">Namn *</label>
+                <input type="text" class="form-input" placeholder="Ditt namn" required />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2" style="color:#94A3B8;">Telefon *</label>
+                <input type="tel" class="form-input" placeholder="070-XXX XX XX" required />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" style="color:#94A3B8;">E-post</label>
+              <input type="email" class="form-input" placeholder="din@email.se" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" style="color:#94A3B8;">Tjänst</label>
+              <select class="form-input" style="cursor:pointer;">
+                <option value="" style="background:#1E293B;">Välj tjänst...</option>
+                <option style="background:#1E293B;">Installation av luftkonditionering</option>
+                <option style="background:#1E293B;">Service & underhåll</option>
+                <option style="background:#1E293B;">Värmepump</option>
+                <option style="background:#1E293B;">VVS-arbeten</option>
+                <option style="background:#1E293B;">Felsökning & reparation</option>
+                <option style="background:#1E293B;">Annat</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" style="color:#94A3B8;">Meddelande *</label>
+              <textarea class="form-input" rows="4" placeholder="Beskriv ditt ärende..." required style="resize:vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn-primary justify-center" style="padding:16px;">
+              Skicka meddelande ✉️
+            </button>
+          </form>
+          <div id="form-success" class="hidden mt-4 p-4 rounded-xl text-center font-medium"
+               style="background:rgba(34,197,94,0.15); color:#22C55E; border:1px solid rgba(34,197,94,0.3);">
+            ✅ Tack! Vi återkommer inom kort.
+          </div>
+        </div>
+
+        <!-- Contact Info + Map -->
+        <div class="flex flex-col gap-6 reveal" style="transition-delay:0.2s;">
+
+          <!-- Phone -->
+          <div class="glass p-6 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style="background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(2,132,199,0.1)); border:1px solid rgba(14,165,233,0.25);">
+              📞
+            </div>
+            <div>
+              <div class="text-sm mb-1" style="color:#64748b;">Ring oss direkt</div>
+              <a href="tel:+46706606139" class="text-xl font-bold text-white hover:text-blue-400 transition-colors">
+                070-660 61 39
+              </a>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="glass p-6 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style="background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(2,132,199,0.1)); border:1px solid rgba(14,165,233,0.25);">
+              📍
+            </div>
+            <div>
+              <div class="text-sm mb-1" style="color:#64748b;">Besöksadress</div>
+              <div class="text-white font-semibold">Kvartsgatan 1B</div>
+              <div style="color:#94A3B8;">749 40 Enköping</div>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="glass p-6 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style="background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(2,132,199,0.1)); border:1px solid rgba(14,165,233,0.25);">
+              🕐
+            </div>
+            <div>
+              <div class="text-sm mb-1" style="color:#64748b;">Öppettider</div>
+              <div class="text-white font-semibold">Mån–Fre: 07:00–17:00</div>
+              <div style="color:#94A3B8;">Akut service: Ring oss</div>
+            </div>
+          </div>
+
+          <!-- Google Maps embed -->
+          <div class="glass overflow-hidden" style="height:220px; border-radius:16px;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2024.1234!2d17.0769!3d59.6355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465e9b5e5e5e5e5e%3A0x5e5e5e5e5e5e5e5e!2sKvartsgatan%201B%2C%20749%2040%20Enk%C3%B6ping!5e0!3m2!1ssv!2sse!4v1234567890"
+              width="100%" height="220" style="border:0; filter:invert(90%) hue-rotate(180deg);"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="Vallby VVS i Enköping AB – Karta">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer style="background:#040810; padding:60px 24px 100px;">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">🔧</div>
+            <div>
+              <div class="text-white font-bold text-lg leading-none">Vallby VVS</div>
+              <div class="text-xs" style="color:#0EA5E9;">i Enköping AB</div>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed mb-6" style="color:#475569;">
+            Professionell VVS & Klimatservice i Enköping. Vi levererar kvalitet, trygghet och energieffektiva lösningar.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-all"
+               style="background:rgba(14,165,233,0.15); color:#0EA5E9;"
+               onmouseover="this.style.background='rgba(14,165,233,0.3)'" onmouseout="this.style.background='rgba(14,165,233,0.15)'"
+               aria-label="Facebook">
+              f
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-all"
+               style="background:rgba(14,165,233,0.15); color:#0EA5E9;"
+               onmouseover="this.style.background='rgba(14,165,233,0.3)'" onmouseout="this.style.background='rgba(14,165,233,0.15)'"
+               aria-label="Instagram">
+              in
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-all"
+               style="background:rgba(14,165,233,0.15); color:#0EA5E9;"
+               onmouseover="this.style.background='rgba(14,165,233,0.3)'" onmouseout="this.style.background='rgba(14,165,233,0.15)'"
+               aria-label="LinkedIn">
+              li
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div>
+          <h4 class="text-white font-bold mb-5">Snabblänkar</h4>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#tjanster" class="text-sm transition-colors hover:text-blue-400" style="color:#475569;">Tjänster</a></li>
+            <li><a href="#om-oss" class="text-sm transition-colors hover:text-blue-400" style="color:#475569;">Om oss</a></li>
+            <li><a href="#recensioner" class="text-sm transition-colors hover:text-blue-400" style="color:#475569;">Recensioner</a></li>
+            <li><a href="#kontakt" class="text-sm transition-colors hover:text-blue-400" style="color:#475569;">Kontakt</a></li>
+            <li><a href="#kontakt" class="text-sm transition-colors hover:text-blue-400" style="color:#475569;">Boka offert</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-bold mb-5">Kontakt</h4>
+          <ul class="flex flex-col gap-4">
+            <li class="flex items-start gap-3">
+              <span style="color:#0EA5E9;">📞</span>
+              <a href="tel:+46706606139" class="text-sm transition-colors hover:text-blue-400" style="color:#475569;">070-660 61 39</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <span style="color:#0EA5E9;">📍</span>
+              <span class="text-sm" style="color:#475569;">Kvartsgatan 1B, 749 40 Enköping</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span style="color:#0EA5E9;">🕐</span>
+              <span class="text-sm" style="color:#475569;">Mån–Fre: 07:00–17:00</span>
+            </li>
+          </ul>
+          <a href="tel:+46706606139" class="btn-primary mt-6 inline-flex" style="padding:12px 24px; font-size:14px;">
+            📞 Ring nu
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+           style="border-top:1px solid rgba(51,65,85,0.5);">
+        <p class="text-xs" style="color:#334155;">
+          © 2025 Vallby VVS i Enköping AB. Alla rättigheter förbehållna.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="text-xs transition-colors hover:text-blue-400" style="color:#334155;">Integritetspolicy</a>
+          <a href="#" class="text-xs transition-colors hover:text-blue-400" style="color:#334155;">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       FLOATING PHONE BAR (Mobile)
+  ═══════════════════════════════════════════════ -->
+  <a href="tel:+46706606139" class="phone-bar" aria-label="Ring Vallby VVS">
+    📞 Ring 070-660 61 39
+  </a>
+
+  <!-- ═══════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════ -->
+  <script>
+    // ── Sticky header on scroll ──
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ── Mobile menu toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // ── Scroll reveal animation ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Carousel ──
+    let currentSlide = 0;
+    const track = document.getElementById('carousel-track');
+    const dots = document.querySelectorAll('.carousel-dot');
+
+    function getCardWidth() {
+      const card = track.querySelector('.flex-shrink-0');
+      return card ? card.offsetWidth + 24 : 400; // 24 = gap-6
+    }
+
+    function updateCarousel() {
+      const w = getCardWidth();
+      track.style.transform = `translateX(-${currentSlide * w}px)`;
+      dots.forEach((d, i) => {
+        d.style.background = i === currentSlide ? '#0EA5E9' : '#334155';
+        d.style.width = i === currentSlide ? '24px' : '8px';
+        d.style.borderRadius = '4px';
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % 3;
+      updateCarousel();
+    }
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + 3) % 3;
+      updateCarousel();
+    }
+
+    // Auto-advance carousel
+    setInterval(nextSlide, 5000);
+
+    // ── Contact form ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Skickar...';
+      btn.disabled = true;
+      setTimeout(() => {
+        e.target.style.display = 'none';
+        document.getElementById('form-success').classList.remove('hidden');
+      }, 1200);
+    }
+
+    // ── Smooth scroll for anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

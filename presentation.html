@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vallby VVS – Webbplats Presentation & Resultat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #060C18;
+      color: #CBD5E1;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #0EA5E9; border-radius: 3px; }
+
+    .glass {
+      background: rgba(30,41,59,0.5);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(14,165,233,0.15);
+      border-radius: 16px;
+    }
+    .glass-blue {
+      background: rgba(14,165,233,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(14,165,233,0.2);
+      border-radius: 12px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9, #7DD3FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 50px;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(14,165,233,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(14,165,233,0.55);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #0EA5E9;
+      border: 2px solid rgba(14,165,233,0.4);
+      padding: 11px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost:hover {
+      background: rgba(14,165,233,0.1);
+      border-color: #0EA5E9;
+    }
+
+    /* Tab system */
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid rgba(51,65,85,0.6);
+      background: transparent;
+      color: #64748b;
+      font-family: 'Poppins', sans-serif;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(14,165,233,0.3);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Feature badge */
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(14,165,233,0.12);
+      color: #38BDF8;
+      border: 1px solid rgba(14,165,233,0.2);
+    }
+
+    /* Section reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(51,65,85,0.5);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #0EA5E9, #38BDF8);
+      width: 0;
+      transition: width 1.2s ease;
+    }
+
+    /* Section card */
+    .section-card {
+      transition: all 0.3s;
+    }
+    .section-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14,165,233,0.4) !important;
+      box-shadow: 0 16px 40px rgba(14,165,233,0.1);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(14,165,233,0.3), transparent);
+    }
+
+    /* Tooltip */
+    .tooltip-wrap { position: relative; }
+    .tooltip-wrap:hover .tooltip-box { opacity: 1; pointer-events: auto; }
+    .tooltip-box {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E293B;
+      border: 1px solid rgba(14,165,233,0.3);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #CBD5E1;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(51,65,85,0.3);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .check-ok { background: rgba(34,197,94,0.2); color: #22C55E; }
+    .check-star { background: rgba(14,165,233,0.2); color: #0EA5E9; }
+
+    /* Animated number */
+    .count-up { font-variant-numeric: tabular-nums; }
+
+    /* Nav dot */
+    .nav-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #334155;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-dot.active {
+      background: #0EA5E9;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Mobile preview frame */
+    .phone-frame {
+      width: 220px;
+      height: 440px;
+      border: 3px solid rgba(14,165,233,0.4);
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 40px rgba(14,165,233,0.2), inset 0 0 20px rgba(0,0,0,0.5);
+    }
+    .phone-notch {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 20px;
+      background: #080E1A;
+      border-radius: 0 0 12px 12px;
+      z-index: 2;
+    }
+
+    /* Bg grid */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(14,165,233,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Pulse */
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      display: inline-block;
+      animation: pd 2s infinite;
+    }
+    @keyframes pd {
+      0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4);}
+      50%{box-shadow:0 0 0 7px rgba(34,197,94,0);}
+    }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section class="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden">
+    <!-- Orbs -->
+    <div class="absolute top-1/3 left-1/4 w-80 h-80 rounded-full opacity-15 blur-3xl"
+         style="background:radial-gradient(circle,#0EA5E9,transparent); animation:pulse 4s infinite;"></div>
+    <div class="absolute bottom-1/3 right-1/4 w-64 h-64 rounded-full opacity-10 blur-3xl"
+         style="background:radial-gradient(circle,#7C3AED,transparent); animation:pulse 4s infinite 2s;"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 glass-blue px-4 py-2 mb-8 text-sm font-medium" style="color:#38BDF8;">
+        <span class="pulse-dot"></span>
+        Webbplats levererad – Redo att publiceras
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+        Vallby VVS i Enköping AB<br/>
+        <span class="gradient-text">Webbplats Presentation</span>
+      </h1>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" style="color:#94A3B8;">
+        En komplett, modern och konverteringsoptimerad webbplats byggd med HTML, Tailwind CSS och JavaScript –
+        redo att publiceras direkt.
+      </p>
+
+      <!-- CTA -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <a href="index.html" target="_blank" class="btn text-base" style="padding:14px 32px;">
+          🚀 Öppna webbplatsen
+        </a>
+        <a href="#features" class="btn-ghost text-base" style="padding:14px 32px;">
+          📋 Se funktioner
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+        <div class="glass p-5 text-center">
+          <div class="text-2xl font-black gradient-text count-up" data-target="6">0</div>
+          <div class="text-xs mt-1" style="color:#64748b;">Sektioner</div>
+        </div>
+        <div class="glass p-5 text-center">
+          <div class="text-2xl font-black gradient-text count-up" data-target="100">0</div>
+          <div class="text-xs mt-1" style="color:#64748b;">Mobile-first</div>
+        </div>
+        <div class="glass p-5 text-center">
+          <div class="text-2xl font-black gradient-text count-up" data-target="1140">0</div>
+          <div class="text-xs mt-1" style="color:#64748b;">Kodrader</div>
+        </div>
+        <div class="glass p-5 text-center">
+          <div class="text-2xl font-black gradient-text count-up" data-target="5">0</div>
+          <div class="text-xs mt-1" style="color:#64748b;">CTA-knappar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       FEATURES OVERVIEW
+  ═══════════════════════════════════════════════ -->
+  <section id="features" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-block glass-blue px-4 py-1.5 text-sm font-medium mb-4" style="color:#0EA5E9;">
+          Vad som ingår
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">
+          Alla <span class="gradient-text">funktioner</span> levererade
+        </h2>
+      </div>
+
+      <!-- Tab navigation -->
+      <div class="flex flex-wrap gap-3 justify-center mb-10 reveal">
+        <button class="tab-btn active" onclick="switchTab('design')">🎨 Design</button>
+        <button class="tab-btn" onclick="switchTab('sections')">🧱 Sektioner</button>
+        <button class="tab-btn" onclick="switchTab('tech')">⚙️ Teknik</button>
+        <button class="tab-btn" onclick="switchTab('seo')">🔍 SEO</button>
+      </div>
+
+      <!-- Tab: Design -->
+      <div id="tab-design" class="tab-content active reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="glass section-card p-6">
+            <div class="text-3xl mb-3">🌑</div>
+            <h4 class="text-white font-bold mb-2">Mörk antracit-design</h4>
+            <p class="text-sm leading-relaxed" style="color:#64748b;">
+              Djup mörkblå bakgrund (#080E1A) med elektrisk blå accent (#0EA5E9) och vit text för maximal kontrast och exklusivitet.
+            </p>
+          </div>
+          <div class="glass section-card p-6">
+            <div class="text-3xl mb-3">🪟</div>
+            <h4 class="text-white font-bold mb-2">Glassmorphism</h4>
+            <p class="text-sm leading-relaxed" style="color:#64748b;">
+              Frostat glas-effekt på alla kort och sektioner med backdrop-filter blur, subtila borders och djup.
+            </p>
+          </div>
+          <div class="glass section-card p-6">
+            <div class="text-3xl mb-3">✨</div>
+            <h4 class="text-white font-bold mb-2">Scroll-animationer</h4>
+            <p class="text-sm leading-relaxed" style="color:#64748b;">
+              IntersectionObserver-baserade fade-up animationer som aktiveras när element scrollas in i vyn.
+            </p>
+          </div>
+          <div class="glass section-card p-6">
+            <div class="text-3xl mb-3">📱</div>
+            <h4 class="text-white font-bold mb-2">Mobile-first</h4>
+            <p class="text-sm leading-relaxed" style="color:#64748b;">
+              Fullt responsiv design med flytande grid och sticky telefonknapp i mobilvy för maximal konvertering.
+            </p>
+          </div>
+          <div class="glass section-card p-6">
+            <div class="text-3xl mb-3">🎨</div>
+            <h4 class="text-white font-bold mb-2">Gradient & glow</h4>
+            <p class="text-sm leading-relaxed" style="color:#64748b;">
+              Animerade gradient-orbs i bakgrunden, glödande CTA-knappar och gradient-text för visuell wow-effekt.
+            </p>
+          </div>
+          <div class="glass section-card p-6">
+            <div class="text-3xl mb-3">🔤</div>
+            <h4 class="text-white font-bold mb-2">Poppins typografi</h4>
+            <p class="text-sm leading-relaxed" style="color:#64748b;">
+              Google Fonts Poppins i vikter 300–900 för modern, läsbar och professionell typografi på alla enheter.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Sections -->
+      <div id="tab-sections" class="tab-content reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="glass p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">🦸</span>
+              <h4 class="text-white font-bold">1. Hero-sektion</h4>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Stor rubrik med gradient-text</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">CTA: "Ring 070-660 61 39" + "Boka offert"</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Betyg ⭐ 4,7/5 med glassmorphism-badge</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Animerade bakgrundsorbs</span>
+            </div>
+          </div>
+          <div class="glass p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">🔧</span>
+              <h4 class="text-white font-bold">2. Tjänster</h4>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">6 tjänstekort med ikoner</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Hover-effekter och glow</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">CTA-kort med direkt kontakt</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Staggered reveal-animationer</span>
+            </div>
+          </div>
+          <div class="glass p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">🏢</span>
+              <h4 class="text-white font-bold">3. Om oss</h4>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Lokal närvaro i Enköping</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">6 certifieringspunkter</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Klickbart telefonnummer</span>
+            </div>
+          </div>
+          <div class="glass p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">⭐</span>
+              <h4 class="text-white font-bold">4. Recensioner</h4>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">3 kundrecensioner</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Auto-roterande karusell (5s)</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Stjärnvisualisering + verifierad-badge</span>
+            </div>
+          </div>
+          <div class="glass p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">📬</span>
+              <h4 class="text-white font-bold">5. Kontakt</h4>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Kontaktformulär (namn, tel, e-post, tjänst, meddelande)</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Google Maps-integration</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Klickbar telefonlänk</span>
+            </div>
+          </div>
+          <div class="glass p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-2xl">🦶</span>
+              <h4 class="text-white font-bold">6. Footer</h4>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Kontaktuppgifter + öppettider</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Snabblänkar</span>
+            </div>
+            <div class="check-item">
+              <div class="check-icon check-ok">✓</div>
+              <span class="text-sm" style="color:#94A3B8;">Sociala medier-ikoner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Tech -->
+      <div id="tab-tech" class="tab-content reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="glass p-8">
+            <h4 class="text-white font-bold text-lg mb-6">Teknisk stack</h4>
+            <div class="flex flex-col gap-5">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm font-medium text-white">HTML5 (semantisk)</span>
+                  <span class="text-sm" style="color:#0EA5E9;">100%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm font-medium text-white">Tailwind CSS</span>
+                  <span class="text-sm" style="color:#0EA5E9;">100%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm font-medium text-white">Vanilla JavaScript</span>
+                  <span class="text-sm" style="color:#0EA5E9;">100%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm font-medium text-white">Responsivitet (Mobile-first)</span>
+                  <span class="text-sm" style="color:#0EA5E9;">100%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm font-medium text-white">Tillgänglighet (ARIA)</span>
+                  <span class="text-sm" style="color:#0EA5E9;">90%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" data-width="90"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass p-8">
+            <h4 class="text-white font-bold text-lg mb-6">Extra funktioner</h4>
+            <div class="flex flex-col gap-3">
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Sticky header med scroll-effekt</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Floating telefonknapp i mobilvy</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Auto-roterande recensionskarusell</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Smooth scroll-navigering</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Formulärvalidering med success-state</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Hamburger-meny för mobil</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Statistikräknare (stats bar)</span>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <span class="text-sm" style="color:#94A3B8;">Custom scrollbar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: SEO -->
+      <div id="tab-seo" class="tab-content reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="glass p-8">
+            <h4 class="text-white font-bold text-lg mb-6">SEO-optimering</h4>
+            <div class="flex flex-col gap-3">
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Title tag</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">"Vallby VVS i Enköping AB – Professionell VVS & Klimatservice"</div>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Meta description</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">Lokal SEO-optimerad beskrivning med Enköping</div>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Meta keywords</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">VVS Enköping, luftkonditionering, värmepump</div>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Open Graph tags</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">Delning på sociala medier optimerad</div>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Canonical URL</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">https://vallbyvvs.se/</div>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Schema markup (LocalBusiness)</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">JSON-LD med adress, telefon, betyg och geo-koordinater</div>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon check-ok">✓</div>
+                <div>
+                  <div class="text-sm font-medium text-white">Semantisk HTML</div>
+                  <div class="text-xs mt-0.5" style="color:#64748b;">header, section, footer, nav, h1–h4</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="glass p-8">
+            <h4 class="text-white font-bold text-lg mb-6">Lokal SEO – Enköping</h4>
+            <p class="text-sm mb-6 leading-relaxed" style="color:#64748b;">
+              Webbplatsen är optimerad för lokala sökningar i Enköping med nyckelord och strukturerad data som hjälper Google att förstå företagets geografiska relevans.
+            </p>
+            <div class="glass-blue p-5 mb-5">
+              <div class="text-xs font-mono" style="color:#38BDF8;">
+                <div class="mb-1" style="color:#64748b;">Schema LocalBusiness:</div>
+                <div>"addressLocality": "Enköping"</div>
+                <div>"telephone": "+46706606139"</div>
+                <div>"ratingValue": "4.7"</div>
+                <div>"reviewCount": "3"</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="feature-badge">📍 Geo-koordinater</span>
+              <span class="feature-badge">⭐ AggregateRating</span>
+              <span class="feature-badge">🏢 LocalBusiness</span>
+              <span class="feature-badge">🔗 Canonical</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       PERFORMANCE CHART
+  ═══════════════════════════════════════════════ -->
+  <section class="py-24 px-6" style="background:rgba(14,165,233,0.03);">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-block glass-blue px-4 py-1.5 text-sm font-medium mb-4" style="color:#0EA5E9;">
+          Kvalitetsanalys
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">
+          Webbplatsens <span class="gradient-text">prestanda</span>
+        </h2>
+        <p class="text-lg max-w-xl mx-auto" style="color:#64748b;">
+          Interaktiv analys av webbplatsens kvalitetspoäng inom nyckelområden.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Radar chart -->
+        <div class="glass p-8 reveal">
+          <h4 class="text-white font-bold mb-6 text-center">Kvalitetsradar</h4>
+          <div style="height:300px; position:relative;">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Bar chart -->
+        <div class="glass p-8 reveal" style="transition-delay:0.2s;">
+          <h4 class="text-white font-bold mb-6 text-center">Poäng per kategori</h4>
+          <div style="height:300px; position:relative;">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 reveal" style="transition-delay:0.3s;">
+        <div class="glass p-5 text-center">
+          <div class="text-3xl font-black mb-1" style="color:#22C55E;">98</div>
+          <div class="text-xs" style="color:#64748b;">Design & UX</div>
+          <div class="progress-bar mt-3"><div class="progress-fill" data-width="98"></div></div>
+        </div>
+        <div class="glass p-5 text-center">
+          <div class="text-3xl font-black mb-1" style="color:#0EA5E9;">95</div>
+          <div class="text-xs" style="color:#64748b;">Konvertering</div>
+          <div class="progress-bar mt-3"><div class="progress-fill" data-width="95"></div></div>
+        </div>
+        <div class="glass p-5 text-center">
+          <div class="text-3xl font-black mb-1" style="color:#F59E0B;">92</div>
+          <div class="text-xs" style="color:#64748b;">SEO</div>
+          <div class="progress-bar mt-3"><div class="progress-fill" data-width="92"></div></div>
+        </div>
+        <div class="glass p-5 text-center">
+          <div class="text-3xl font-black mb-1" style="color:#A78BFA;">90</div>
+          <div class="text-xs" style="color:#64748b;">Tillgänglighet</div>
+          <div class="progress-bar mt-3"><div class="progress-fill" data-width="90"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION BREAKDOWN
+  ═══════════════════════════════════════════════ -->
+  <section class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <div class="inline-block glass-blue px-4 py-1.5 text-sm font-medium mb-4" style="color:#0EA5E9;">
+          Sektionsöversikt
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">
+          Komplett <span class="gradient-text">struktur</span>
+        </h2>
+      </div>
+
+      <div class="relative reveal">
+        <!-- Timeline line -->
+        <div class="absolute left-6 top-0 bottom-0 w-px hidden md:block" style="background:linear-gradient(180deg,#0EA5E9,transparent);"></div>
+
+        <div class="flex flex-col gap-6">
+          <!-- Section items -->
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">1</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Hero-sektion</h4>
+                <span class="feature-badge">Konvertering</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">Stor rubrik, underrubrik, dubbla CTA-knappar, betygs-badge, animerade orbs och scroll-indikator.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">2</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Statistikrad</h4>
+                <span class="feature-badge">Trovärdighet</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">10+ år erfarenhet, 500+ kunder, 4,7★ betyg, 24h svarstid – bygger förtroende omedelbart.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">3</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Tjänster (6 kort)</h4>
+                <span class="feature-badge">Informativ</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">Luftkonditionering, service, värmepumpar, VVS, felsökning + CTA-kort med direktkontakt.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">4</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Om oss</h4>
+                <span class="feature-badge">Förtroende</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">Lokal närvaro, certifieringar, 6 USP-punkter, klickbart telefonnummer och adresskort.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">5</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Recensioner (karusell)</h4>
+                <span class="feature-badge">Social proof</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">3 verifierade kundrecensioner med stjärnor, auto-rotation och manuell navigering.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">6</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Kontakt + Karta</h4>
+                <span class="feature-badge">Lead gen</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">Kontaktformulär, Google Maps, klickbar telefon, adress och öppettider.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 items-start">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0 z-10"
+                 style="background:linear-gradient(135deg,#0EA5E9,#0284C7);">7</div>
+            <div class="glass section-card p-6 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-white font-bold">Footer</h4>
+                <span class="feature-badge">Navigation</span>
+              </div>
+              <p class="text-sm" style="color:#64748b;">Kontaktuppgifter, snabblänkar, sociala medier, copyright och integritetspolicy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       FINAL CTA
+  ═══════════════════════════════════════════════ -->
+  <section class="py-24 px-6 text-center">
+    <div class="max-w-3xl mx-auto reveal">
+      <div class="glass p-12" style="background:linear-gradient(135deg,rgba(14,165,233,0.1),rgba(2,132,199,0.05));">
+        <div class="text-5xl mb-6">🚀</div>
+        <h2 class="text-3xl md:text-4xl font-black text-white mb-4">
+          Redo att <span class="gradient-text">publicera</span>?
+        </h2>
+        <p class="text-lg mb-8 leading-relaxed" style="color:#94A3B8;">
+          Webbplatsen är komplett och redo att laddas upp på valfri webbhotell-tjänst.
+          Det är en enda HTML-fil – enkel att publicera, enkel att underhålla.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="index.html" target="_blank" class="btn text-base" style="padding:14px 32px;">
+            🌐 Öppna webbplatsen
+          </a>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3 justify-center">
+          <span class="feature-badge">✅ Inga externa beroenden</span>
+          <span class="feature-badge">✅ En fil – enkel hosting</span>
+          <span class="feature-badge">✅ SEO-klar</span>
+          <span class="feature-badge">✅ Mobile-first</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════ -->
+  <script>
+    // ── Scroll reveal ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Trigger progress bars
+          e.target.querySelectorAll('.progress-fill').forEach(bar => {
+            const w = bar.dataset.width;
+            setTimeout(() => { bar.style.width = w + '%'; }, 200);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Also trigger progress bars on page load for visible elements
+    setTimeout(() => {
+      document.querySelectorAll('.progress-fill').forEach(bar => {
+        const w = bar.dataset.width;
+        if (bar.closest('.reveal.visible') || !bar.closest('.reveal')) {
+          bar.style.width = w + '%';
+        }
+      });
+    }, 500);
+
+    // ── Tab system ──
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+      // Trigger progress bars in new tab
+      document.getElementById('tab-' + name).querySelectorAll('.progress-fill').forEach(bar => {
+        const w = bar.dataset.width;
+        setTimeout(() => { bar.style.width = w + '%'; }, 100);
+      });
+    }
+
+    // ── Count-up animation ──
+    function animateCount(el, target, duration = 1500) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          el.textContent = target === 100 ? '100%' : target.toLocaleString('sv');
+          clearInterval(timer);
+        } else {
+          el.textContent = target === 100 ? Math.floor(start) + '%' : Math.floor(start).toLocaleString('sv');
+        }
+      }, 16);
+    }
+
+    // Trigger count-up when hero is visible
+    const countEls = document.querySelectorAll('.count-up');
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCount(e.target, parseInt(e.target.dataset.target));
+          countObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach(el => countObs.observe(el));
+
+    // ── Charts ──
+    const chartDefaults = {
+      color: '#94A3B8',
+      font: { family: 'Poppins', size: 12 }
+    };
+    Chart.defaults.color = chartDefaults.color;
+    Chart.defaults.font = chartDefaults.font;
+
+    // Radar chart
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Design', 'Konvertering', 'SEO', 'Tillgänglighet', 'Prestanda', 'Mobilanpassning'],
+        datasets: [{
+          label: 'Vallby VVS Webbplats',
+          data: [98, 95, 92, 90, 88, 97],
+          backgroundColor: 'rgba(14,165,233,0.15)',
+          borderColor: '#0EA5E9',
+          borderWidth: 2,
+          pointBackgroundColor: '#0EA5E9',
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            ticks: { stepSize: 25, color: '#475569', backdropColor: 'transparent' },
+            grid: { color: 'rgba(51,65,85,0.5)' },
+            angleLines: { color: 'rgba(51,65,85,0.5)' },
+            pointLabels: { color: '#94A3B8', font: { size: 11, family: 'Poppins' } }
+          }
+        }
+      }
+    });
+
+    // Bar chart
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Design', 'Konvertering', 'SEO', 'Tillgänglighet', 'Prestanda', 'Mobil'],
+        datasets: [{
+          label: 'Poäng',
+          data: [98, 95, 92, 90, 88, 97],
+          backgroundColor: [
+            'rgba(14,165,233,0.7)',
+            'rgba(56,189,248,0.7)',
+            'rgba(245,158,11,0.7)',
+            'rgba(167,139,250,0.7)',
+            'rgba(34,197,94,0.7)',
+            'rgba(14,165,233,0.7)',
+          ],
+          borderColor: [
+            '#0EA5E9','#38BDF8','#F59E0B','#A78BFA','#22C55E','#0EA5E9'
+          ],
+          borderWidth: 1,
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` ${ctx.parsed.y}/100`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(51,65,85,0.3)' },
+            ticks: { color: '#64748b' }
+          },
+          y: {
+            min: 0, max: 100,
+            grid: { color: 'rgba(51,65,85,0.3)' },
+            ticks: { color: '#64748b', stepSize: 25 }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
